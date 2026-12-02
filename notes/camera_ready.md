@@ -48,6 +48,5 @@ LaTeX reconstructed from the submitted PDF in ~/qmaml-paper (local git, no remot
 5cc40c3 + f6b0dbe = camera-ready edits (15 pp). All review points are addressed in the text.
 
 ## Still open
-- Supplement (cited as Supp. S1–S6) has no source on disk; recover the PDF from the 2026-11-19 submission mail or
-  regenerate it before upload.
+- Supplement: rebuilt as ~/qmaml-paper/supplement.tex (S1–S6 faithful, new S7).
 - Junyong to read the camera-ready; EasyChair upload + copyright form by 2026-12-14 AoE.
