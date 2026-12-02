@@ -157,8 +157,8 @@ def design():
     # Upright single-column (LNCS) variant: same rows without dim H (= 2^n); system and task range wrap.
     crow = [r.replace(f" & $2^{{{n}}}$ & ", " & ", 1) for r, n in zip(rows, qubits)]
     tex = (
-        r"\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.1cm}clccc"
-        r">{\raggedright\arraybackslash}p{3.0cm}cccc@{}}"
+        r"\setlength{\tabcolsep}{2.2pt}\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.1cm}clccc"
+        r">{\raggedright\arraybackslash}p{2.75cm}cccc@{}}"
         "\n\\toprule\n"
         r"Tr. & System & $n$ & Ansatz & $L$ & $P$ & $d$ & Task range (uniform) & train/test & $B$ & $\eta'$ & epochs/$\eta$ \\"
         "\n\\midrule\n" + "\n".join(c + "[2pt]" for c in crow) + "\n\\botrule\n\\end{tabular}\n"
