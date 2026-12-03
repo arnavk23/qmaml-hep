@@ -10,7 +10,9 @@
   fig_r2_replication.pdf  paper-scale replication (12-qubit Heisenberg, 10-qubit LiH), plotted as in the paper's Fig. 4
   fig_lhco_routes.pdf     LHCO (m_X, m_Y) grid: the Learner-conditioned classifier (LCC) against every route for the masses, per grid spacing, and each
                           arm's gap to a per-point BDT
-Colour: Okabe-Ito; every series also has its own marker/line style (colour is never the only cue).
+Style follows Lee et al. (AAAI 2025, Q-MAML): boxed axes, grey grid, framed legends, matplotlib base colours
+(Q-MAML red and dashed, uniform/classical blue, pi/warm start green, Gaussian black, zero olive). Every series also
+has its own marker/line style (colour is never the only cue).
 """
 
 import glob
@@ -36,33 +38,37 @@ plt.rcParams.update(
     {
         "font.size": 8,
         "legend.fontsize": 7.5,
-        "axes.linewidth": 0.5,
-        "xtick.major.width": 0.5,
-        "ytick.major.width": 0.5,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "legend.frameon": False,
+        "axes.linewidth": 0.6,
+        "xtick.major.width": 0.6,
+        "ytick.major.width": 0.6,
+        "axes.grid": True,
+        "axes.axisbelow": True,
+        "grid.color": "#b0b0b0",
+        "grid.linewidth": 0.4,
+        "legend.frameon": True,
+        "legend.framealpha": 0.85,
+        "legend.edgecolor": "0.8",
         "pdf.fonttype": 42,
     }
 )
 C = {
-    "qmaml": "#D55E00",
-    "qmaml_cm": "#D55E00",
-    "classical": "#0072B2",
-    "warm": "#009E73",
-    "grey": "#7F7F7F",
-    "zero": "#7F7F7F",
-    "pi": "#0072B2",
-    "uniform": "#56B4E9",
-    "gaussian": "#CC79A7",
-    "ws_mean": "#009E73",
-    "ws_nearest": "#009E73",
-    "ws_linear": "#009E73",
-    "ws_kernel": "#009E73",
-    "gauss_vacuum": "#E69F00",
-    "basis_paper": "#E69F00",
+    "qmaml": "r",
+    "qmaml_cm": "r",
+    "classical": "b",
+    "warm": "g",
+    "grey": "0.45",
+    "zero": "y",
+    "pi": "g",
+    "uniform": "b",
+    "gaussian": "k",
+    "ws_mean": "g",
+    "ws_nearest": "g",
+    "ws_linear": "g",
+    "ws_kernel": "g",
+    "gauss_vacuum": "m",
+    "basis_paper": "m",
 }
-LS = {"qmaml": "-", "qmaml_cm": "--", "classical": "-.", "warm": ":"}
+LS = {"qmaml": "--", "qmaml_cm": "-", "classical": "-.", "warm": ":"}
 ORDER = [
     "A_schwinger",
     "B_z2",
@@ -133,7 +139,6 @@ def scoreboard(S, split="interp"):
         r"$\langle\log_{10}(T_{\mathrm{Q\text{-}MAML}}+1)-\log_{10}(T_{\mathrm{opp}}+1)\rangle$"
         "\n" r"($T$ = iterations to $10^{-3}$ relative error; $<0$: Q-MAML faster)"
     )
-    ax.grid(axis="x", color="0.92", lw=0.5)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handletextpad=0.3, columnspacing=1.0)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, f"fig_r2_scoreboard_{split}.pdf"))
@@ -233,7 +238,6 @@ def grad0(S, split="interp"):
     ax.set_xticklabels([LABEL[k] for k in rows], rotation=35, ha="right")
     ax.set_ylabel(r"median $\|\nabla_\theta E(\theta_0)\|$")
     ax.legend(ncol=8, fontsize=5.6, loc="lower center", bbox_to_anchor=(0.5, 1.0), handletextpad=0.1, columnspacing=0.8)
-    ax.grid(axis="y", color="0.93", lw=0.5)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig_r2_grad0.pdf"))
     plt.close(fig)
@@ -248,7 +252,7 @@ def size_trend(S):
         "D SU(2)": [("D_su2_interp_h2", 4, ""), ("D_su2_q6_interp_h2", 6, ""), ("D_su2_q8_interp_h2", 8, "")],
         "E neutrinos": [("E_neutrino_interp_h2", 4, ""), ("E_neutrino_q6_interp_h2", 6, "")],
     }
-    fig, axes = plt.subplots(1, 3, figsize=(TEXTW, 2.4), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(TEXTW, 2.6), sharey=True)
     for ax, (name, keys) in zip(axes, fam.items()):
         for key, x, lab in keys:
             if key not in S:
@@ -268,8 +272,8 @@ def size_trend(S):
         ax.set_xlabel("qubits")
         ax.set_xticks([4, 6, 8])
     axes[0].set_ylabel("mean log$_{10}$ iteration ratio\n($<0$: Q-MAML faster)")
-    axes[0].legend(fontsize=7, handletextpad=0.2)
-    fig.tight_layout()
+    fig.legend(*axes[0].get_legend_handles_labels(), fontsize=7, ncol=2, loc="upper center", handletextpad=0.2)
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     fig.savefig(os.path.join(OUT, "fig_r2_size.pdf"))
     plt.close(fig)
 
@@ -320,7 +324,7 @@ def classification():
         else (
             C["classical"]
             if a.startswith(("joint", "fomaml", "reptile"))
-            else ("#E69F00" if a == "no_pqc" else C["grey"])
+            else ("m" if a == "no_pqc" else C["grey"])
         )
     )
     fig, axes = plt.subplots(1, len(panels), figsize=(1.75 * len(panels) + 0.6, 2.6), sharey=True, squeeze=False)
@@ -353,7 +357,7 @@ def bp():
     if not panels:
         return
     mk = {"qmaml": "D", "uniform": "v", "gaussian": "o", "random": "s"}
-    cc = {"qmaml": C["qmaml"], "uniform": "#56B4E9", "gaussian": "#CC79A7", "random": "k"}
+    cc = {"qmaml": C["qmaml"], "uniform": "b", "gaussian": "k", "random": "0.45"}
     fig, axes = plt.subplots(1, len(panels), figsize=(3.6 * len(panels) + 1.0, 2.2), squeeze=False)
     for ax, (name, d) in zip(axes[0], panels):
         depths = sorted({k.split("_")[0] for k in d})
@@ -390,8 +394,8 @@ def replication():
     items = [(f, t) for f, t in items if os.path.exists(f)]
     if not items:
         return
-    cc = {"qmaml": C["qmaml"], "zero": "#7F7F7F", "pi": "#009E73", "uniform": "#0072B2", "gaussian": "k"}
-    lsd = {"qmaml": "-", "zero": "-", "pi": ":", "uniform": "--", "gaussian": "-."}
+    cc = {"qmaml": "r", "zero": "y", "pi": "g", "uniform": "b", "gaussian": "k"}
+    lsd = {"qmaml": "--", "zero": "-.", "pi": ":", "uniform": "-.", "gaussian": "-."}
     fig, axes = plt.subplots(1, len(items), figsize=(3.3 * len(items), 2.2), squeeze=False)
     for ax, (f, title) in zip(axes[0], items):
         d = json.load(open(f))
@@ -414,8 +418,7 @@ def replication():
 
 TRACK_MARK = dict(zip(ORDER, "osDv^<>pPhX"))
 TRACK_COL = dict(
-    zip(ORDER, ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#000000", "#999999",
-                "#882255", "#117733", "#AA4499"])
+    zip(ORDER, ["b", "tab:orange", "g", "m", "r", "c", "k", "0.55", "tab:brown", "y", "tab:purple"])
 )  # fmt: skip
 
 
@@ -456,10 +459,11 @@ def interpolator(S, split="interp"):
     b.axvline(0.5, color="k", lw=0.6, ls="--")
     b.set(yticks=y, yticklabels=[LABEL[k] for k in ks], xlim=(0, 1),
           xlabel="fraction of tasks where\nthe warm start begins closer")  # fmt: skip
-    for yi, f, n in zip(y, fs, ns):
+    for yi, f, k in zip(y, fs, ks):
         inside = f > 0.75
+        dark = np.dot(matplotlib.colors.to_rgb(TRACK_COL[k]), (0.299, 0.587, 0.114)) < 0.5
         b.text(f - 0.02 if inside else f + 0.02, yi, f"{f:.0%}", va="center", fontsize=7,
-               ha="right" if inside else "left", color="white" if inside else "black")  # fmt: skip
+               ha="right" if inside else "left", color="white" if inside and dark else "black")  # fmt: skip
     fig.tight_layout(rect=(0, 0.17, 1, 1))
     fig.savefig(os.path.join(OUT, f"fig_interpolator_{split}.pdf"))
     plt.close(fig)
@@ -492,7 +496,7 @@ def cross_platform():
         ax.set_xlabel("$\\Delta$ (log$_{10}$ iteration ratio)")
     axes[0].set_yticks(range(len(keys))[::-1], [LABEL[k] for k in keys])
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, fontsize=7.5, loc="lower center", ncol=2, frameon=False)
+    fig.legend(handles, labels, fontsize=7.5, loc="lower center", ncol=2)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     fig.savefig(os.path.join(OUT, "fig_cross_platform.pdf"))
     plt.close(fig)
@@ -508,7 +512,7 @@ LHCO_LABEL = {
     "param_deep": "param-deep (masses with the features)",
     "classical": "classical parameterised MLP",
 }
-LHCO_SPACING = {100: ("o", "#0072B2"), 150: ("s", "#009E73"), 200: ("^", "#7F7F7F")}
+LHCO_SPACING = {100: ("o", "b"), 150: ("s", "g"), 200: ("^", "k")}
 
 
 def lhco_routes():
@@ -546,11 +550,9 @@ def lhco_routes():
     ax.axvline(0, color="k", lw=0.6)
     ax.set_yticks(range(len(arms))[::-1], [short[a] for a in arms])
     ax.set_xlabel("LCC $-$ arm, $\\Delta\\log_{10}R$\n($>0$: LCC rejects more)")
-    ax.grid(axis="x", color="0.92", lw=0.5)
     fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=3, handletextpad=0.3)
     bx.axvline(0, color="k", lw=0.6)
     bx.set_xlabel("gap to per-point BDT\n(arm $-$ BDT, $\\Delta\\log_{10}R$)")
-    bx.grid(axis="x", color="0.92", lw=0.5)
     fig.tight_layout(rect=(0, 0, 1, 0.93), w_pad=1.8)
     fig.savefig(os.path.join(OUT, "fig_lhco_routes.pdf"))
     plt.close(fig)
