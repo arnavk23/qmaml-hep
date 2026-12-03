@@ -5,6 +5,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-03
+
+Analyses for the camera-ready version of the QC+AI 2027 workshop paper, answering the reviews.
+
+### Added
+- `scripts/review_analysis.py` (`results/review_analysis.json`): Q-MAML minus the nearest-task start as a function
+  of the held-out task's distance to its nearest training task, in units of the training set's median
+  nearest-neighbour spacing; and attribution of every Q-MAML miss to the start (another start reaches 1e-3 with the
+  same circuit and budget) or the circuit (none does).
+- `scripts/ansatz_floor.py` (`results/ansatz_floor/`): six random starts U[-pi, pi] for 2000 steps (7-13x the
+  budget) on the configurations where no initializer converges, with supersymmetric QM as a control.
+- `--n_train` and `--out` options for `qmaml-benchmark`; `scripts/density_analysis.py` and `results/density/`:
+  4, 8, 16 and 32 training tasks on four systems with Q-MAML held at 640 Learner updates.
+- `scripts/make_review_tables.py`: tables S5 and S6 of the supplement.
+- `paper/supplement.pdf`: supplementary material of the paper (S1-S7).
+
+### Changed
+- `run_seed` stores the overridden configuration before splitting tasks, so `--n_train` reaches `split_tasks`.
+- The compact design table is narrower, for the main text of the paper.
+
 ## [0.5.0] - 2026-11-19
 
 ### Added

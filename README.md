@@ -117,7 +117,8 @@ python scripts/make_figures.py && python scripts/make_tables.py
 
 Track keys are listed in [`src/qmaml_hep/tracks.py`](src/qmaml_hep/tracks.py). Datasets download on first use into
 `data/`: a streamed subsample of UCI HIGGS, and the Komiske–Metodiev–Thaler quark–gluon jets from Zenodo. Every
-raw result file behind the paper is committed, and the generated tables match the manuscript's exactly.
+raw result file behind the paper is committed, and the generated tables match the manuscript's exactly. The
+paper's supplementary material is [`paper/supplement.pdf`](paper/supplement.pdf).
 
 **Reproducibility caveat.** The classical and warm-start runs reproduce exactly anywhere. Q-MAML reproduces
 bit for bit only with the same OS, PyTorch build and thread count, because its pretraining amplifies rounding
