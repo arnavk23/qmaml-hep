@@ -196,6 +196,7 @@ def run_seed(track_key, seed, split, n_hidden=2, track_kw=None, epochs=None, ove
     if epochs:
         cfg["pretrain_epochs"] = epochs
     cfg.update({k: v for k, v in (overrides or {}).items() if v is not None})
+    tr["cfg"] = cfg  # split_tasks reads n_train / n_test from here
     torch.manual_seed(seed)
     np.random.seed(seed)
     train, test = split_tasks(tr, split, seed)
@@ -292,6 +293,8 @@ def main():
     ap.add_argument("--pretrain_lr", type=float, default=None)
     ap.add_argument("--adapt_iters", type=int, default=None)
     ap.add_argument("--only", default=None, help="comma-separated subset of initializers to run")
+    ap.add_argument("--n_train", type=int, default=None, help="override the number of training tasks")
+    ap.add_argument("--out", default=RES, help="output directory (default results/unified)")
     ap.add_argument("--tag", default="")
     a = ap.parse_args()
     kw = {}
@@ -299,13 +302,14 @@ def main():
         kw["num_qubits"] = a.qubits
     if a.depth:
         kw["depth"] = a.depth
-    os.makedirs(RES, exist_ok=True)
+    os.makedirs(a.out, exist_ok=True)
     for s in (int(x) for x in a.seeds.split(",")):
         tag = (
             f"{a.track}{'_q' + str(a.qubits) if a.qubits else ''}{'_d' + str(a.depth) if a.depth else ''}"
-            f"_{a.split}_h{a.n_hidden}{'_e' + str(a.epochs) if a.epochs else ''}{a.tag}_s{s}"
+            f"_{a.split}_h{a.n_hidden}{'_e' + str(a.epochs) if a.epochs else ''}"
+            f"{'_n' + str(a.n_train) if a.n_train else ''}{a.tag}_s{s}"
         )
-        path = os.path.join(RES, tag + ".json")
+        path = os.path.join(a.out, tag + ".json")
         if os.path.exists(path):
             print("skip (exists)", path)
             continue
@@ -317,7 +321,7 @@ def main():
             a.n_hidden,
             kw,
             a.epochs,
-            {"pretrain_lr": a.pretrain_lr, "adapt_iters": a.adapt_iters},
+            {"pretrain_lr": a.pretrain_lr, "adapt_iters": a.adapt_iters, "n_train": a.n_train},
             a.only.split(",") if a.only else None,
         )
         out["wall_sec"] = time.time() - t0
