@@ -1,0 +1,8 @@
+  fast-simulator check {}: rel|dE|=1.4e-08 rel max|dgrad|=9.7e-09
+  [su2_q4 interp seed=1] task done: qmaml=1.4e-03 zero=2.9e+01 pi=7.1e-04 uniform=1.4e-04 gaussian=1.5e-04 ws_mean=1.9e-05 ws_nearest=2.1e-05 ws_linear=5.5e-06 ws_kernel=2.6e-06
+  [su2_q4 interp seed=1] task done: qmaml=7.0e-05 zero=2.1e+00 pi=1.1e-05 uniform=2.7e-04 gaussian=1.8e-05 ws_mean=2.2e-06 ws_nearest=1.1e-06 ws_linear=6.1e-07 ws_kernel=2.1e-06
+  [su2_q4 interp seed=1] task done: qmaml=2.0e-04 zero=6.4e+00 pi=7.0e-04 uniform=9.2e-04 gaussian=3.2e-07 ws_mean=7.4e-04 ws_nearest=3.0e-06 ws_linear=5.1e-06 ws_kernel=1.4e-06
+  [su2_q4 interp seed=1] task done: qmaml=1.4e-03 zero=5.5e+01 pi=1.8e-04 uniform=5.5e-04 gaussian=2.1e-03 ws_mean=3.2e-05 ws_nearest=3.6e-07 ws_linear=7.4e-05 ws_kernel=2.3e-05
+  [su2_q4 interp seed=1] task done: qmaml=1.0e-04 zero=3.3e+00 pi=1.7e-04 uniform=1.1e-03 gaussian=2.7e-03 ws_mean=1.0e-06 ws_nearest=1.7e-06 ws_linear=3.3e-06 ws_kernel=6.7e-06
+  [su2_q4 interp seed=1] task done: qmaml=1.3e-04 zero=5.8e+00 pi=7.7e-06 uniform=7.2e-04 gaussian=3.7e-05 ws_mean=1.6e-06 ws_nearest=2.3e-06 ws_linear=2.4e-06 ws_kernel=2.7e-06
+saved results/density/D_su2_interp_h2_e20_n32_s1.json  (542s)

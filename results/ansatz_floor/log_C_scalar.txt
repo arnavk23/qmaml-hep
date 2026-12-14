@@ -1,0 +1,6 @@
+[C_scalar] task 1/6 best err 2.12e-01 reached 0/6 (309s)
+[C_scalar] task 2/6 best err 8.01e-01 reached 0/6 (280s)
+[C_scalar] task 3/6 best err 1.06e-01 reached 0/6 (281s)
+[C_scalar] task 4/6 best err 2.97e-02 reached 0/6 (258s)
+[C_scalar] task 5/6 best err 6.07e-01 reached 0/6 (298s)
+[C_scalar] task 6/6 best err 1.78e-02 reached 0/6 (214s)

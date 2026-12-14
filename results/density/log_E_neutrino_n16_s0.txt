@@ -1,0 +1,8 @@
+  fast-simulator check {}: rel|dE|=4.8e-08 rel max|dgrad|=3.5e-08
+  [neutrino_q4 interp seed=0] task done: qmaml=1.8e-02 zero=6.3e-03 pi=2.3e-04 uniform=5.9e-03 gaussian=1.7e-02 ws_mean=5.7e-02 ws_nearest=5.7e-02 ws_linear=5.7e-02 ws_kernel=5.7e-02
+  [neutrino_q4 interp seed=0] task done: qmaml=6.1e-06 zero=1.9e-07 pi=1.8e-07 uniform=1.8e-04 gaussian=6.1e-08 ws_mean=1.5e-06 ws_nearest=6.0e-11 ws_linear=7.1e-12 ws_kernel=5.5e-12
+  [neutrino_q4 interp seed=0] task done: qmaml=8.3e-06 zero=1.7e-01 pi=1.0e-06 uniform=2.0e-09 gaussian=2.4e-05 ws_mean=1.8e-06 ws_nearest=7.1e-12 ws_linear=1.4e-06 ws_kernel=9.6e-12
+  [neutrino_q4 interp seed=0] task done: qmaml=1.3e-06 zero=3.2e-04 pi=7.1e-07 uniform=1.1e-04 gaussian=5.6e-07 ws_mean=9.4e-07 ws_nearest=4.9e-11 ws_linear=6.5e-07 ws_kernel=1.4e-11
+  [neutrino_q4 interp seed=0] task done: qmaml=1.2e-09 zero=2.7e-08 pi=8.5e-08 uniform=1.4e-06 gaussian=8.1e-09 ws_mean=1.3e-06 ws_nearest=5.3e-12 ws_linear=9.0e-12 ws_kernel=6.6e-12
+  [neutrino_q4 interp seed=0] task done: qmaml=7.7e-04 zero=5.2e-03 pi=8.4e-04 uniform=4.4e-02 gaussian=1.3e-03 ws_mean=1.3e-01 ws_nearest=1.3e-01 ws_linear=1.3e-01 ws_kernel=1.3e-01
+saved results/density/E_neutrino_interp_h2_e40_n16_s0.json  (287s)
